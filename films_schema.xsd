@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Основной элемент - каталог фильмов -->
+    <xs:element name="film_catalog">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="film" type="filmType" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="version" type="xs:string" use="required"/>
+            <xs:attribute name="last_updated" type="xs:date" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Тип для фильма -->
+    <xs:complexType name="filmType">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="original_title" type="xs:string" minOccurs="0"/>
+            <xs:element name="director" type="personType"/>
+            <xs:element name="actors">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="actor" type="personType" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="genre" type="genreType" maxOccurs="unbounded"/>
+            <xs:element name="year" type="xs:gYear"/>
+            <xs:element name="duration" type="xs:positiveInteger"/>
+            <xs:element name="country" type="xs:string" maxOccurs="unbounded"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="price" type="priceType"/>
+            <xs:element name="stock" type="xs:nonNegativeInteger"/>
+            <xs:element name="technical_info" type="technicalInfoType" minOccurs="0"/>
+            <xs:element name="images" type="imagesType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="category" type="categoryType" use="required"/>
+        <xs:attribute name="rating" type="ratingType"/>
+    </xs:complexType>
+
+    <!-- Тип для личности (режиссер/актер) -->
+    <xs:complexType name="personType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="birth_year" type="xs:gYear" use="optional"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- Тип для цены -->
+    <xs:complexType name="priceType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="currency" type="currencyType" use="required"/>
+                <xs:attribute name="discount" type="xs:decimal" use="optional"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- Тип для технической информации -->
+    <xs:complexType name="technicalInfoType">
+        <xs:sequence>
+            <xs:element name="format" type="formatType"/>
+            <xs:element name="quality" type="qualityType"/>
+            <xs:element name="language" type="xs:string" maxOccurs="unbounded"/>
+            <xs:element name="subtitles" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Тип для изображений -->
+    <xs:complexType name="imagesType">
+        <xs:sequence>
+            <xs:element name="poster" type="xs:anyURI"/>
+            <xs:element name="screenshot" type="xs:anyURI" minOccurs="0" maxOccurs="3"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Простые типы для ограничений -->
+    <xs:simpleType name="genreType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Фантастика"/>
+            <xs:enumeration value="Фэнтези"/>
+            <xs:enumeration value="Боевик"/>
+            <xs:enumeration value="Драма"/>
+            <xs:enumeration value="Комедия"/>
+            <xs:enumeration value="Триллер"/>
+            <xs:enumeration value="Ужасы"/>
+            <xs:enumeration value="Мелодрама"/>
+            <xs:enumeration value="Приключения"/>
+            <xs:enumeration value="Детектив"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="categoryType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="new"/>
+            <xs:enumeration value="popular"/>
+            <xs:enumeration value="sale"/>
+            <xs:enumeration value="regular"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ratingType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="10"/>
+            <xs:fractionDigits value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="currencyType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="RUB"/>
+            <xs:enumeration value="USD"/>
+            <xs:enumeration value="EUR"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="formatType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DVD"/>
+            <xs:enumeration value="Blu-ray"/>
+            <xs:enumeration value="4K UHD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="qualityType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SD"/>
+            <xs:enumeration value="HD"/>
+            <xs:enumeration value="Full HD"/>
+            <xs:enumeration value="4K"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

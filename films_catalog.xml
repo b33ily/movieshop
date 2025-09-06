@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="films_style.css"?>
+<film_catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="films_schema.xsd"
+              version="1.0" last_updated="2024-01-15">
+
+    <film id="f001" category="popular" rating="8.7">
+        <title>Матрица</title>
+        <original_title>The Matrix</original_title>
+        <director birth_year="1965">Лана Вачовски</director>
+        <actors>
+            <actor birth_year="1964">Киану Ривз</actor>
+            <actor birth_year="1967">Лоренс Фишберн</actor>
+            <actor birth_year="1961">Кэрри-Энн Мосс</actor>
+        </actors>
+        <genre>Фантастика</genre>
+        <genre>Боевик</genre>
+        <year>1999</year>
+        <duration>136</duration>
+        <country>США</country>
+        <country>Австралия</country>
+        <description>Хакер Нео узнает, что его мир - виртуальная реальность, созданная машинами...</description>
+        <price currency="RUB" discount="15">299</price>
+        <stock>8</stock>
+        <technical_info>
+            <format>DVD</format>
+            <quality>Full HD</quality>
+            <language>Русский</language>
+            <language>Английский</language>
+            <subtitles>Русские</subtitles>
+        </technical_info>
+        <images>
+            <poster>https://example.com/images/matrix_poster.jpg</poster>
+            <screenshot>https://example.com/images/matrix_shot1.jpg</screenshot>
+        </images>
+    </film>
+
+    <film id="f002" category="new" rating="9.2">
+        <title>Властелин Колец: Братство Кольца</title>
+        <original_title>The Lord of the Rings: The Fellowship of the Ring</original_title>
+        <director birth_year="1961">Питер Джексон</director>
+        <actors>
+            <actor birth_year="1971">Элайджа Вуд</actor>
+            <actor birth_year="1959">Иэн Маккеллен</actor>
+            <actor birth_year="1977">Орландо Блум</actor>
+        </actors>
+        <genre>Фэнтези</genre>
+        <genre>Приключения</genre>
+        <year>2001</year>
+        <duration>178</duration>
+        <country>Новая Зеландия</country>
+        <country>США</country>
+        <description>Молодой хоббит Фродо получает кольцо всевластья и отправляется в опасное путешествие...</description>
+        <price currency="RUB">399</price>
+        <stock>5</stock>
+        <technical_info>
+            <format>Blu-ray</format>
+            <quality>4K</quality>
+            <language>Русский</language>
+            <language>Английский</language>
+            <subtitles>Русские</subtitles>
+            <subtitles>Английские</subtitles>
+        </technical_info>
+        <images>
+            <poster>https://example.com/images/lotr_poster.jpg</poster>
+            <screenshot>https://example.com/images/lotr_shot1.jpg</screenshot>
+            <screenshot>https://example.com/images/lotr_shot2.jpg</screenshot>
+        </images>
+    </film>
+
+    <film id="f003" category="sale" rating="8.0">
+        <title>Терминатор 2: Судный день</title>
+        <original_title>Terminator 2: Judgment Day</original_title>
+        <director birth_year="1954">Джеймс Кэмерон</director>
+        <actors>
+            <actor birth_year="1947">Арнольд Шварценеггер</actor>
+            <actor birth_year="1971">Линда Хэмилтон</actor>
+            <actor birth_year="1959">Эдвард Фурлонг</actor>
+        </actors>
+        <genre>Фантастика</genre>
+        <genre>Боевик</genre>
+        <year>1991</year>
+        <duration>137</duration>
+        <country>США</country>
+        <description>Киборг-терминатор защищает молодого Джона Коннора от более совершенного терминатора...</description>
+        <price currency="RUB" discount="20">249</price>
+        <stock>12</stock>
+        <technical_info>
+            <format>DVD</format>
+            <quality>HD</quality>
+            <language>Русский</language>
+            <language>Английский</language>
+        </technical_info>
+        <images>
+            <poster>https://example.com/images/terminator2_poster.jpg</poster>
+        </images>
+    </film>
+
+    <film id="f004" category="regular" rating="9.0">
+        <title>Крестный отец</title>
+        <original_title>The Godfather</original_title>
+        <director birth_year="1939">Фрэнсис Форд Коппола</director>
+        <actors>
+            <actor birth_year="1924">Марлон Брандо</actor>
+            <actor birth_year="1940">Аль Пачино</actor>
+            <actor birth_year="1939">Джеймс Каан</actor>
+        </actors>
+        <genre>Драма</genre>
+        <genre>Криминал</genre>
+        <year>1972</year>
+        <duration>175</duration>
+        <country>США</country>
+        <description>История семьи Корлеоне, одной из самых могущественных мафиозных семей Америки...</description>
+        <price currency="RUB">349</price>
+        <stock>3</stock>
+        <technical_info>
+            <format>4K UHD</format>
+            <quality>4K</quality>
+            <language>Русский</language>
+            <language>Английский</language>
+            <subtitles>Русские</subtitles>
+        </technical_info>
+        <images>
+            <poster>https://example.com/images/godfather_poster.jpg</poster>
+            <screenshot>https://example.com/images/godfather_shot1.jpg</screenshot>
+        </images>
+    </film>
+
+</film_catalog>

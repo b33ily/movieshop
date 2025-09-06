@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XML Каталог фильмов</title>
+    <style>
+        body { font-family: Arial; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f8f9fa; }
+        .header { background: #007bff; color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+        .film { background: white; padding: 20px; margin: 15px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .film-new { border-left: 5px solid #28a745; }
+        .film-sale { border-left: 5px solid #dc3545; }
+        .film-popular { border-left: 5px solid #ffc107; }
+        .film-regular { border-left: 5px solid #007bff; }
+        .film-title { font-size: 24px; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .film-original { font-style: italic; color: #666; margin-bottom: 15px; }
+        .film-info { color: #6c757d; margin-bottom: 10px; }
+        .film-description { margin: 15px 0; line-height: 1.5; }
+        .film-price { font-size: 20px; font-weight: bold; color: #28a745; }
+        .film-price.discount { color: #dc3545; }
+        .film-technical { background: #f8f9fa; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .badge { display: inline-block; background: #e9ecef; padding: 3px 8px; margin: 2px; border-radius: 15px; font-size: 12px; }
+        .rating { color: #ffc107; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎬 XML Каталог фильмов</h1>
+    <p>Отображение данных из XML-документа с использованием JavaScript</p>
+</div>
+
+<div id="films-container">
+    <p>Загрузка каталога фильмов...</p>
+</div>
+
+<script>
+// Загрузка и парсинг XML
+function loadXMLCatalog() {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', 'films_catalog.xml', true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            parseXML(xhr.responseXML);
+        }
+    };
+    xhr.send();
+}
+
+// Парсинг XML и отображение данных
+function parseXML(xml) {
+    const films = xml.getElementsByTagName('film');
+    const container = document.getElementById('films-container');
+    let html = '';
+
+    for (let i = 0; i < films.length; i++) {
+        const film = films[i];
+        const id = film.getAttribute('id');
+        const category = film.getAttribute('category');
+        const rating = film.getAttribute('rating');
+
+        const title = getText(film, 'title');
+        const originalTitle = getText(film, 'original_title');
+        const director = getText(film, 'director');
+        const year = getText(film, 'year');
+        const duration = getText(film, 'duration');
+        const description = getText(film, 'description');
+        const price = getPrice(film);
+        const stock = getText(film, 'stock');
+
+        html += `
+            <div class="film film-${category}">
+                <div class="film-title">${title}</div>
+                <div class="film-original">${originalTitle}</div>
+                <div class="film-info">
+                    <strong>Режиссер:</strong> ${director} | 
+                    <strong>Год:</strong> ${year} | 
+                    <strong>Длительность:</strong> ${duration} мин
+                </div>
+                <div class="film-description">${description}</div>
+                <div class="film-price ${price.discount ? 'discount' : ''}">
+                    ${price.discount ? `🔥 Скидка ${price.discount}%! ` : ''}
+                    Цена: ${price.value} руб.
+                </div>
+                <div class="film-info">В наличии: ${stock} шт.</div>
+                <div class="rating">Рейтинг: ★ ${rating}/10</div>
+                ${getGenres(film)}
+                ${getTechnicalInfo(film)}
+            </div>
+        `;
+    }
+
+    container.innerHTML = html;
+}
+
+// Вспомогательные функции
+function getText(parent, tagName) {
+    const element = parent.getElementsByTagName(tagName)[0];
+    return element ? element.textContent : '';
+}
+
+function getPrice(film) {
+    const priceElement = film.getElementsByTagName('price')[0];
+    if (!priceElement) return { value: '0', discount: null };
+    
+    const value = priceElement.textContent;
+    const discount = priceElement.getAttribute('discount');
+    return { value, discount };
+}
+
+function getGenres(film) {
+    const genres = film.getElementsByTagName('genre');
+    let html = '<div style="margin: 10px 0;">';
+    for (let i = 0; i < genres.length; i++) {
+        html += `<span class="badge">${genres[i].textContent}</span> `;
+    }
+    html += '</div>';
+    return html;
+}
+
+function getTechnicalInfo(film) {
+    const tech = film.getElementsByTagName('technical_info')[0];
+    if (!tech) return '';
+
+    const format = getText(tech, 'format');
+    const quality = getText(tech, 'quality');
+    
+    let html = '<div class="film-technical">';
+    html += `<strong>Формат:</strong> ${format} | `;
+    html += `<strong>Качество:</strong> ${quality}`;
+    html += '</div>';
+    
+    return html;
+}
+
+// Загрузка каталога при открытии страницы
+window.onload = loadXMLCatalog;
+</script>
+
+</body>
+</html>

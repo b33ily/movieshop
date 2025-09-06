@@ -1,0 +1,156 @@
+/* Стили для XML-каталога фильмов */
+film_catalog {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+    display: block;
+}
+
+film {
+    display: block;
+    background: white;
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-left: 5px solid #007bff;
+}
+
+film[category="new"] {
+    border-left-color: #28a745;
+}
+
+film[category="sale"] {
+    border-left-color: #dc3545;
+}
+
+film[category="popular"] {
+    border-left-color: #ffc107;
+}
+
+title {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+original_title {
+    display: block;
+    font-style: italic;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+director, actor {
+    display: block;
+    margin: 2px 0;
+    color: #555;
+}
+
+director:before {
+    content: "Режиссер: ";
+    font-weight: bold;
+}
+
+actors:before {
+    content: "Актеры: ";
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+genre {
+    display: inline-block;
+    background: #e9ecef;
+    padding: 3px 8px;
+    margin: 3px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+year, duration, country {
+    display: inline-block;
+    margin-right: 15px;
+    color: #6c757d;
+}
+
+description {
+    display: block;
+    margin: 15px 0;
+    color: #333;
+    line-height: 1.5;
+}
+
+price {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #28a745;
+    margin: 10px 0;
+}
+
+price[discount] {
+    color: #dc3545;
+}
+
+price:before {
+    content: "Цена: ";
+    font-weight: normal;
+    font-size: 16px;
+}
+
+stock {
+    display: block;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+stock:before {
+    content: "В наличии: ";
+}
+
+technical_info {
+    display: block;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+format, quality, language, subtitles {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 2px 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+images {
+    display: block;
+    margin-top: 15px;
+}
+
+poster:before {
+    content: "Постер: ";
+    font-weight: bold;
+}
+
+screenshot:before {
+    content: "Скриншот: ";
+    font-weight: bold;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Рейтинг */
+film[rating]:after {
+    content: " ★ " attr(rating) "/10";
+    display: block;
+    color: #ffc107;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 16px;
+}
